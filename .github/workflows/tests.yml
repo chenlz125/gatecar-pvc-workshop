@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chenlz125/gatecar-thread-the-needle
-          ref: eb19268a9b3350a07e45bdf60de9be883d9c1cb5
+          ref: eaa4f6b7f21ac540b73d129cc9b4364a37136c7b
           path: scene
       - uses: actions/setup-python@v5
         with:

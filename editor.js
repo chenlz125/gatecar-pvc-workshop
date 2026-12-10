@@ -32,7 +32,15 @@ export function mount(ctx) {
     if(event.source!==frame.contentWindow||event.origin!==location.origin||!dialog.isConnected)return;
     if(event.data?.type==='pvc:close')dialog.close();
     if(event.data?.type==='pvc:applied'){
-      try{ctx.emit('scene.changed',await ctx.get('/api/track'));}
+      try{
+        const [scene,state]=await Promise.all([ctx.get('/api/track'),ctx.get('/api/state')]);
+        ctx.emit('scene.changed',scene);
+        // The full workbench has its own native iframe. Its public vehicle
+        // event resynchronizes that workspace, including refreshTrack(), while
+        // retaining the current model and the code editor's document lifetime.
+        const model=state.engine?.drive_model;
+        if(model==='differential'||model==='front_steer')ctx.emit('workbench.vehicle',{model});
+      }
       catch(error){title.textContent='赛道已应用，视图刷新失败：'+error.message;return;}
       dialog.close();ctx.emit('workbench.navigate',{route:'simulation',section:'run'});
     }
