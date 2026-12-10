@@ -48,6 +48,9 @@ def test_apply_refreshes_open_native_viewport(tmp_path,plugin,engine):
             actual=page.request.get(endpoint+'/api/track').json()
             assert actual['title']!=before
             expect(native.locator('#mapTitle')).to_contain_text(actual['title'],timeout=8000)
+            native_frame=page.locator('iframe[data-workbench-page="simulation"]').element_handle().content_frame()
+            native_frame.wait_for_function('sha=>window.__threewheelTest?.track?.source_map_sha256===sha && window.__threewheelTest.get3d().sourceMapSHA256===sha',
+                                           arg=actual['source_map_sha256'],timeout=10000)
             shown=native.locator('body').evaluate('()=>({title:window.__threewheelTest.track.title,sha:window.__threewheelTest.track.source_map_sha256,length:window.__threewheelTest.state.route_length_m})')
             assert shown['title']==actual['title'] and shown['sha']==actual['source_map_sha256']
             assert shown['length']==pytest.approx(actual['length_m'])
