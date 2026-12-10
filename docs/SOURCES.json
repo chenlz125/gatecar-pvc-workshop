@@ -1,0 +1,168 @@
+{
+  "upstream": "https://github.com/wwumingxu/PVC-Simulator",
+  "commit": "f64e8b778b77660ec1f86355d3745e199632908a",
+  "license": "MIT for listed PVC/GateCar/editor sources; Three.js MIT retained separately",
+  "excluded": [
+    "gatecar-simulator/controllers/ustb",
+    "precompiled USTB binaries",
+    "standalone server and full simulator"
+  ],
+  "files": [
+    {
+      "file": "ui/index.html",
+      "upstream_file": "gatecar-map-editor/index.html",
+      "mode": "adapted",
+      "upstream_sha256": "a44baa8504ef9916a1794d2711ced0696cd2b93e86f0e68eb932ee2b2962b400"
+    },
+    {
+      "file": "ui/workshop.css",
+      "upstream_file": "gatecar-map-editor/workshop.css",
+      "mode": "unchanged",
+      "upstream_sha256": "10bef30e900080e16a26018cccff6ef9d6c653fb723db4a4a471b1c6e7b29f91"
+    },
+    {
+      "file": "ui/preview.css",
+      "upstream_file": "gatecar-map-editor/preview.css",
+      "mode": "adapted",
+      "upstream_sha256": "5525072a4cf14964f5cfc9f9f24f7b751e102c82ef2fd700755a8d4521d2995c"
+    },
+    {
+      "file": "ui/pieces.js",
+      "upstream_file": "gatecar-map-editor/pieces.js",
+      "mode": "unchanged",
+      "upstream_sha256": "3314bb7101bb4a2605619e8b6cf125e7d01db46f32f2ebfd820346c5abf4a926"
+    },
+    {
+      "file": "ui/feature-ui.js",
+      "upstream_file": "gatecar-map-editor/feature-ui.js",
+      "mode": "unchanged",
+      "upstream_sha256": "e1bcc93fc4c33fb4445cdf4dbd7f1c3293f323998377cf625080960dd454ecc3"
+    },
+    {
+      "file": "ui/workshop.js",
+      "upstream_file": "gatecar-map-editor/workshop.js",
+      "mode": "adapted",
+      "upstream_sha256": "1a69c8d4b938c1fc04cd0bfa82af874556ea7e3ded7fde75b789e981a07e69f7"
+    },
+    {
+      "file": "ui/free-preview.js",
+      "upstream_file": "gatecar-map-editor/free-preview.js",
+      "mode": "adapted",
+      "upstream_sha256": "e1ea16a85a8a90e5bb754eb3319df53312c398473ff29e891242255dcb15b0bc"
+    },
+    {
+      "file": "ui/preview-scene.js",
+      "upstream_file": "gatecar-map-editor/preview-scene.js",
+      "mode": "adapted",
+      "upstream_sha256": "18cdc282b6e30921846a7b8450743cc1ab1008f339688904476a446e8b78614c"
+    },
+    {
+      "file": "tests/pieces.test.cjs",
+      "upstream_file": "gatecar-map-editor/pieces.test.js",
+      "mode": "require path adapted",
+      "upstream_sha256": "c905170da360237d2c9c919f35a38335141831ab44d3c0cc4512433e5d7bc8f4"
+    },
+    {
+      "file": "ui/pvc-scene.js",
+      "upstream_file": "gatecar-simulator/web/pvc-scene.js",
+      "mode": "unchanged",
+      "upstream_sha256": "1e009c35eae40dac20f94fa7e6c7fe1c3c95dcf48616fd669446729378a6bbf5"
+    },
+    {
+      "file": "ui/course-labels.js",
+      "upstream_file": "gatecar-simulator/web/course-labels.js",
+      "mode": "unchanged",
+      "upstream_sha256": "2950cb00d18e61c1e5a999572ad52bcd03cacb587fbaec935925e22a99b47e3d"
+    },
+    {
+      "file": "ui/track-png.js",
+      "upstream_file": "gatecar-simulator/web/track-png.js",
+      "mode": "unchanged",
+      "upstream_sha256": "581c28d98aee3cd8b579bbc0fcc57824c14b8840497e8bc14dceaffc12f9fcc9"
+    },
+    {
+      "file": "ui/assets/vehicle.glb",
+      "upstream_file": "gatecar-simulator/web/assets/vehicle.glb",
+      "mode": "unchanged",
+      "upstream_sha256": "8b38a9a240511bc5df6eac10add3b48a5dcbc3b1811087cb2d7fec307e8f7ce5"
+    },
+    {
+      "file": "ui/vendor/BufferGeometryUtils.js",
+      "upstream_file": "gatecar-simulator/web/vendor/BufferGeometryUtils.js",
+      "mode": "unchanged",
+      "upstream_sha256": "5beb9dc7e9248a32f7b5e8cc0dd5fd4054d227d8e19a3a98b4715f6d2784c4ef"
+    },
+    {
+      "file": "ui/vendor/GLTFLoader.js",
+      "upstream_file": "gatecar-simulator/web/vendor/GLTFLoader.js",
+      "mode": "unchanged",
+      "upstream_sha256": "956746f80fe2af1650a6c0b156ac619f2c66ab9fc697e1d81d3bce1e4654a5d0"
+    },
+    {
+      "file": "ui/vendor/LICENSE_three.txt",
+      "upstream_file": "gatecar-simulator/web/vendor/LICENSE_three.txt",
+      "mode": "unchanged",
+      "upstream_sha256": "f57eb9202058667d12aebd854fe8a86d6feaeab51078180df5615bfdbd5cff05"
+    },
+    {
+      "file": "ui/vendor/OrbitControls.js",
+      "upstream_file": "gatecar-simulator/web/vendor/OrbitControls.js",
+      "mode": "unchanged",
+      "upstream_sha256": "a65ebc570eac1f299f177102960f79a5b9ec8d375fb7e1a330d7870f537d10a7"
+    },
+    {
+      "file": "ui/vendor/three.core.js",
+      "upstream_file": "gatecar-simulator/web/vendor/three.core.js",
+      "mode": "unchanged",
+      "upstream_sha256": "40684bba5c60a651b377882f0fcd0a95c3804b82d230a414b67da6be969048e2"
+    },
+    {
+      "file": "ui/vendor/three.module.js",
+      "upstream_file": "gatecar-simulator/web/vendor/three.module.js",
+      "mode": "unchanged",
+      "upstream_sha256": "699b50188dc9b0506bd6f8ced55e49a77d262d9c690b206af0ca3df5b1233755"
+    },
+    {
+      "file": "pvc_vendor/editor_fixtures.py",
+      "upstream_file": "gatecar-simulator/editor_fixtures.py",
+      "mode": "relative imports adapted",
+      "upstream_sha256": "67ae91f66c85a116e54f6f983703050176381c807bfa7ea71cb9955d0f033b1f"
+    },
+    {
+      "file": "pvc_vendor/ramp_profile.py",
+      "upstream_file": "gatecar-simulator/ramp_profile.py",
+      "mode": "relative imports adapted",
+      "upstream_sha256": "58301b032ce72246777a246b4e87e664d6b5604c359310087246dc7f747195b8"
+    },
+    {
+      "file": "pvc_vendor/track_bricks.py",
+      "upstream_file": "gatecar-simulator/track_bricks.py",
+      "mode": "relative imports adapted",
+      "upstream_sha256": "06428dbd86b24b6623e1cb6eadf81d1afdcec03c749ff314339b65fc3b6fe429"
+    },
+    {
+      "file": "pvc_vendor/terrain_camera.py",
+      "upstream_file": "gatecar-simulator/terrain_camera.py",
+      "mode": "relative imports adapted",
+      "upstream_sha256": "e7a502bdd1d06d99bed924e71bd666d4e8d9fef6a42e1bcb20a0899dbdf544a9"
+    },
+    {
+      "file": "pvc_vendor/geometry.py",
+      "upstream_file": "gatecar-simulator/editor_course.py",
+      "mode": "verbatim extraction of _number, _pair, _text, checked_primitives, zebra_launch, checked_course, sample_primitive; imports/constants adapted",
+      "upstream_sha256": "5da2561b8663fb8819957dd782c8c51e0d3bc94c9e326abbcde29a0cad185a27"
+    },
+    {
+      "file": "LICENSE",
+      "upstream_file": "LICENSE",
+      "mode": "retained; added adapter copyright",
+      "upstream_sha256": "646d25fe5d24c9ad95945dc6fd7ff8c8a6b5deb4ae48549464642c8c77f678d1"
+    },
+    {
+      "file": "docs/PVC-UPSTREAM-NOTICE.md",
+      "upstream_file": "NOTICE.md",
+      "mode": "unchanged",
+      "upstream_sha256": "0fc6e34dde48551ef147ca0abdc61d545e204f4468a4959ce92b98ee0903c98c"
+    }
+  ]
+}

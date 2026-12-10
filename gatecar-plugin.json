@@ -1,0 +1,42 @@
+{
+  "schema": "gatecar.plugin.v2",
+  "id": "pvc-workshop",
+  "name": "PVC 赛道工作室",
+  "version": "1.0.0",
+  "entry": "entry.py",
+  "requires": {
+    "kernel": ">=2.0.0",
+    "host": ">=1.4.3",
+    "engines": [
+      "differential",
+      "front_steer"
+    ],
+    "capabilities": [
+      "scene_map"
+    ]
+  },
+  "provides": [
+    {
+      "name": "ui.editor.pvc-workshop",
+      "version": "1.0.0"
+    }
+  ],
+  "inject": [
+    {
+      "name": "transport.http",
+      "version": ">=1.0.0"
+    },
+    {
+      "name": "simulation.session",
+      "version": ">=1.0.0"
+    },
+    {
+      "name": "application.workbench",
+      "version": ">=1.0.0"
+    },
+    {
+      "name": "storage.documents",
+      "version": ">=1.0.0"
+    }
+  ]
+}

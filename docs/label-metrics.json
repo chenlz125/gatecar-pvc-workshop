@@ -1,0 +1,25 @@
+{
+  "desktop": {
+    "count": 2,
+    "outside": [],
+    "overlaps": []
+  },
+  "mobile": {
+    "count": 2,
+    "outside": [],
+    "overlaps": []
+  },
+  "injected_errors": {
+    "count": 6,
+    "outside": [
+      "overflow",
+      "off-chart"
+    ],
+    "overlaps": [
+      [
+        "overlap-a",
+        "overlap-b"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.glb binary
+# Preserve third-party source formatting verbatim.
+ui/vendor/* -whitespace
