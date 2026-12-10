@@ -2,7 +2,7 @@
   "schema": "gatecar.plugin.v2",
   "id": "pvc-workshop",
   "name": "PVC 赛道工作室",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "entry.py",
   "requires": {
     "kernel": ">=2.0.0",

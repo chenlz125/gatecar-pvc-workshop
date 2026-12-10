@@ -1,0 +1,11 @@
+{
+  "1.0.0": {
+    "enabled": false,
+    "error": "No module named 'threewheel.track'"
+  },
+  "1.0.1": {
+    "enabled": true,
+    "camera": "80x60 rendered",
+    "frozen_exe": true
+  }
+}

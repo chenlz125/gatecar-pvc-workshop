@@ -9,7 +9,9 @@ import time
 import numpy as np
 from shapely.geometry import GeometryCollection, LineString
 from shapely.ops import unary_union
-from threewheel.track import Track
+# Native GateCar engines load this historical top-level name in both source
+# and frozen builds; the threewheel.track alias is absent from packaged APPs.
+from track import Track
 
 from .geometry import checked_course, checked_primitives, sample_primitive
 from .editor_fixtures import checked_fixtures, fixture_geometry, primitive_length

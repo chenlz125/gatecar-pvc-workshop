@@ -9,6 +9,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,12 +32,25 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r host/requirements-dev.txt
       - run: python -m playwright install --with-deps chromium --only-shell
+        if: runner.os == 'Linux'
+      - run: python -m playwright install chromium --only-shell
+        if: runner.os == 'Windows'
       - run: node --test plugin/tests/pieces.test.cjs
       - run: python -m pytest plugin/tests -q
         env:
           PVC_HOST_ROOT: ${{ github.workspace }}/host
           PVC_SCENE_PLUGIN_ROOT: ${{ github.workspace }}/scene
           PVC_EVIDENCE_DIR: ${{ github.workspace }}/plugin/build/evidence
+      - run: python -m pip install pyinstaller==6.22.3
+        if: runner.os == 'Windows'
+      - run: python plugin/tools/build_frozen_probe.py --host host
+        if: runner.os == 'Windows'
+      - name: Enable installed plugin and render camera in a real frozen EXE
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '& ./plugin/build/frozen/dist/pvc-frozen-probe/pvc-frozen-probe.exe'
+        env:
+          PVC_PLUGIN_ROOT: ${{ github.workspace }}/plugin
       - run: git -C host diff --exit-code
       - uses: actions/upload-artifact@v4
         if: always()

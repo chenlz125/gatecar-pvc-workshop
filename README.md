@@ -57,7 +57,11 @@
 - 显式注入 `transport.http`、`storage.documents`、`simulation.session`、`application.workbench`，均 `>=1.0.0`。
 - 界面是 `gatecar.ui.v1` 的 `editor`，ES module 导出 `mount(ctx)`，全部资源由带代际的 UI 资产表发布。变更请求携带 `_ui.service/generation`，由宿主拒绝失效代际。
 - 路由、模块命名空间、导航按钮、对话框、监听器、预览定时器、WebGL、纹理及 ResizeObserver 都按生命周期撤销。没有独立服务器、后台线程、全局 sys.path 修改或宿主文件覆盖。已接受的请求可能在停用时完成。
-- 这是可信本机代码插件；同源 iframe 用于布局，不是安全沙箱。几何适配使用当前宿主 `threewheel.track.Track` 的校验与相机实现，升级宿主后需复测。
+- 这是可信本机代码插件；同源 iframe 用于布局，不是安全沙箱。几何适配使用当前宿主原生引擎加载的 `track.Track` 校验与相机实现，兼容打包版 APP 的模块名称，升级宿主后需复测。
+
+### 从 1.0.0 升级
+
+1.0.0 在部分打包版 APP 中会因 `No module named 'threewheel.track'` 启用失败。1.0.1 已修复；请在 APP 的社区源刷新后安装/更新至 1.0.1，再启用。无需安装 Python 包或修改 APP 文件。工程存储键不变。
 
 ## 复现验证
 
@@ -71,4 +75,15 @@ node --test tests/pieces.test.cjs
 python -m pytest tests -q
 ```
 
-浏览器验收真实安装 ZIP，操作几何修改/撤销、工程与 PNG 下载、相机位置变更、应用、恢复和停用。双车型集成测试从独立宿主启动，校验试跑、坏地图保留原场景、停用/重新启用和旧代际拒绝。CI 在 Windows、Ubuntu 上复现，不将本机运行视作跨平台测试结果。
+Windows 的冻结 EXE 检查（需要 PyInstaller 6.22.3）：
+
+```powershell
+python -m pip install pyinstaller==6.22.3
+python tools/build_frozen_probe.py --host "$env:PVC_HOST_ROOT"
+$env:PVC_PLUGIN_ROOT=(Get-Location).Path
+& ./build/frozen/dist/pvc-frozen-probe/pvc-frozen-probe.exe
+```
+
+该 EXE 使用真实宿主 Application 和插件安装/启用流程，在不提供 `threewheel.track` 的情况下调用相机取像；这是可复现的冻结进程验证，不等同于在用户现有 EXE 中操作。
+
+浏览器验收真实安装 ZIP，操作几何修改/撤销、工程与 PNG 下载、相机位置变更、应用、恢复和停用。双车型集成测试从独立宿主启动，校验试跑、坏地图保留原场景、停用/重新启用和旧代际拒绝。隔离进程回归测试会禁用 `threewheel.track` 别名，实际安装/启用/停用插件，重现打包版模块命名限制。CI 在 Windows、Ubuntu 上复现，不将本机运行视作跨平台测试结果。

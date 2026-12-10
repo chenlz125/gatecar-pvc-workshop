@@ -13,7 +13,7 @@ from gatecar_plugins.scenario_plugins import normalize_import
 from gatecar_plugins.services import MemoryStore
 from pvc_vendor.backend import Backend, geometry
 from pvc_vendor.geometry import checked_course
-from threewheel.track import Track
+from track import Track
 
 HOST = Path(os.environ['PVC_HOST_ROOT']).resolve()
 PLUGIN = Path(__file__).resolve().parents[1]
