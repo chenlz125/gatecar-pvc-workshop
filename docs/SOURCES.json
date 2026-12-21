@@ -153,9 +153,9 @@
       "upstream_sha256": "5da2561b8663fb8819957dd782c8c51e0d3bc94c9e326abbcde29a0cad185a27"
     },
     {
-      "file": "LICENSE",
+      "file": "docs/PVC-UPSTREAM-LICENSE.txt",
       "upstream_file": "LICENSE",
-      "mode": "retained; added adapter copyright",
+      "mode": "unchanged upstream text; upstream_sha256 uses CRLF line endings",
       "upstream_sha256": "646d25fe5d24c9ad95945dc6fd7ff8c8a6b5deb4ae48549464642c8c77f678d1"
     },
     {

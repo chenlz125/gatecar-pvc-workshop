@@ -35,7 +35,7 @@
 | `pvc-scene.js`、`track-png.js`、`course-labels.js`、Three.js、车模 | 复用场景、俯视 PNG、赛道名称与 MIT 资源 |
 | V2 清单、入口、存储/相机/应用桥、生命周期、验证与文档 | 本次新增适配；主导航装载方式参考 chenlz125/gatecar-thread-the-needle 的 V2 编辑器 |
 
-逐文件源路径、来源 SHA-256 和修改状态见 [SOURCES.json](docs/SOURCES.json)。版权和第三方说明见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)、[上游完整声明](docs/PVC-UPSTREAM-NOTICE.md)。编辑器及本次适配采用 MIT；保留 GateCar、wwumingxu 和 Three.js 的原有版权声明。
+逐文件源路径、来源 SHA-256 和修改状态见 [SOURCES.json](docs/SOURCES.json)。版权和第三方说明见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)、[上游完整声明](docs/PVC-UPSTREAM-NOTICE.md)。本插件整体及 GateCar V2 适配代码采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`）。[上游原始许可](docs/PVC-UPSTREAM-LICENSE.txt) 及 Three.js 的许可继续适用于各自的代码。
 
 **不包含 USTB 控制器。** 上游随附的北科大算法源自 [BiliLBD/USTB_Swan](https://github.com/BiliLBD/USTB_Swan)，其算法及预编译文件有独立授权范围，本插件没有复制或下载该控制器，也不沿用其名称宣称视觉效果。
 
